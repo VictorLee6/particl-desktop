@@ -60,3 +60,8 @@ td {
 .green {
 	color: green;
 }
+
+.center {
+	margin: 0px auto;
+	display: table;
+}
