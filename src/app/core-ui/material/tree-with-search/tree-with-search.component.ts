@@ -124,7 +124,7 @@ export class TreeWithSearchComponent implements OnInit {
   /** Toggle a leaf to-do item selection. Check all the parents to see if they changed */
   todoLeafItemSelectionToggle(node: ItemFlatNode): void {
     this.checklistSelection.toggle(node);
-    this.checkAllParentsSelection(node);
+    // this.checkAllParentsSelection(node);
   }
 
   /* Checks all the parents when a leaf node is selected/unselected */
@@ -184,7 +184,10 @@ export class TreeWithSearchComponent implements OnInit {
   }
 
   filterChanged(filterText: string) {
-    this.database.filter(filterText);
+    // @TODO do search related stuff here.
+
+
+    // this.database.filter(filterText);
 
     // @TODO can expand and collapse after filter the tree node.
     // if (filterText) {
