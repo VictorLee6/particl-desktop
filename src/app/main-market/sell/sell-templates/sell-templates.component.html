@@ -1,5 +1,5 @@
 <app-page-intro childPageAlias="Sell Templates">
-  <ng-container page-title>Your Products &amp; Listings</ng-container>
+  <ng-container page-title>Your Inventory &amp; Products</ng-container>
   <ng-container page-content>
     This is your dashboard for selling your Products on the marketplace and manage their Listings.<br>
     To sell, you will need to create a Product template first, which you can later publish as a Listing to any connected Market.
@@ -29,7 +29,7 @@
   <mat-card class="filter-card">
 
     <mat-form-field class="--plain" appearance="fill">
-      <input matInput type="text" placeholder="Search listings" [formControl]="searchQuery" (keyup.escape)="searchQuery.setValue('')">
+      <input matInput type="text" placeholder="Search products" [formControl]="searchQuery" (keyup.escape)="searchQuery.setValue('')">
       <button *ngIf="searchQuery.value.length > 0" matSuffix mat-button class="small" (click)="searchQuery.setValue('')" matTooltip="Clear" matTooltipPosition="after">
         <mat-icon fontIcon="part-clear-all"></mat-icon>
       </button>
@@ -37,7 +37,7 @@
     </mat-form-field>
 
     <mat-form-field class="--plain" appearance="fill">
-      <mat-select placeholder="Sort listings" [formControl]="sortOrder">
+      <mat-select placeholder="Sort products" [formControl]="sortOrder">
         <mat-option *ngFor="let sorting of sortCriteria" [value]="sorting.value">
           {{ sorting.title }}
         </mat-option>
@@ -242,23 +242,23 @@
   <ng-template #noTemplates>
     <!-- no listings at all -->
     <div class="no-results" *ngIf="!doTemplatesExist">
-      <img class="illustration" src="./assets/app-market/illustrations/no-listings.svg" alt="No Listings">
+      <img class="illustration" src="./assets/app-market/illustrations/no-listings.svg" alt="No Products">
       <p>
-        You don't have any Listings yet
+        You don't have any Products yet
       </p>
       <p class="help-text">
-        Start selling by clicking on either "Add new Listing" or "Import Listings" button
+        Start selling by clicking on either "Add new Product" or "Import Products" button
       </p>
     </div><!-- .no-results -->
 
     <!-- no listings matching search -->
     <div class="no-results" *ngIf="doTemplatesExist">
-      <img class="illustration" src="./assets/images/illustrations/search.svg" alt="No Listings found">
+      <img class="illustration" src="./assets/images/illustrations/search.svg" alt="No Products found">
       <p>
-        No matching Listings found
+        No matching Products found
       </p>
       <p class="help-text">
-        You don't have any Listings matching your search
+        You don't have any Products matching your search
       </p>
     </div><!-- .no-results -->
   </ng-template>
