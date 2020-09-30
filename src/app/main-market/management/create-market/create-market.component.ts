@@ -10,8 +10,8 @@ import { MarketState } from 'app/main-market/store/market.state';
 import { SnackbarService } from 'app/main/services/snackbar/snackbar.service';
 import { MarketManagementService } from '../management.service';
 import { MarketTypeValidator } from './create-market.validators';
-import { MarketType } from 'app/main-market/shared/market.models';
-import { DefaultMarketConfig } from 'app/main-market/store/market.models';
+import { MarketType } from '../../shared/market.models';
+import { DefaultMarketConfig } from '../../store/market.models';
 import { CreateMarketRequest } from '../management.models';
 
 
@@ -39,8 +39,8 @@ export class CreateMarketComponent implements OnInit, AfterViewInit, OnDestroy {
 
   marketForm: FormGroup;
 
-  readonly MAX_NAME: number = 50;
-  readonly MAX_SUMMARY: number = 150;
+  readonly MAX_NAME: number;
+  readonly MAX_SUMMARY: number;
 
   private destroy$: Subject<void> = new Subject();
   private isProcessing: boolean = false;
@@ -64,6 +64,8 @@ export class CreateMarketComponent implements OnInit, AfterViewInit, OnDestroy {
     });
 
     this.optionsMarketRegions = this._manageService.getMarketRegions();
+    this.MAX_NAME = this._manageService.MAX_MARKET_NAME;
+    this.MAX_SUMMARY = this._manageService.MAX_MARKET_SUMMARY;
 
     const foundRegion = this.optionsMarketRegions.find(mr => mr.value === this.marketForm.get('region').value);
     if (foundRegion) {
